@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/; worker-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/; worker-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#123c3a">
 <title>পাঠক PDF রিডার</title>
 <link rel="icon" href="icons/app.ico">
@@ -19,11 +19,19 @@
   <button id="out" title="ছোট করুন">−</button><button id="fit" title="প্রস্থে মানানসই">↔</button><button id="in" title="বড় করুন">+</button>
   <input id="q" type="search" placeholder="লিখে Enter চাপুন" aria-label="খুঁজুন"><span id="hits" role="status"></span>
   <button id="mark" title="বুকমার্ক (b)">☆</button><button id="theme" title="রাতের রং (d)">◐</button>
+  <button id="print" title="প্রিন্ট (Ctrl+P)">🖨</button><button id="save" title="পূরণ করা PDF নামান">⤓</button>
+  <button id="edit" title="পাতা সম্পাদনা">✂</button>
   <input id="file" type="file" accept="application/pdf,.pdf" hidden>
 </header>
 <div id="ribbon"></div>
 <aside hidden><h2>হাইলাইট ও নোট</h2><div id="notes"></div><h2>বুকমার্ক</h2><div id="marks"></div><h2>সূচিপত্র</h2><div id="toc"></div></aside>
 <main tabindex="0"><p id="empty">এখানে একটি PDF টেনে আনুন, অথবা “PDF খুলুন” চাপুন। ফাইল আপনার যন্ত্রেই থাকে।</p></main>
+<dialog id="editor" aria-label="পাতা সম্পাদনা">
+  <div class="tools"><button data-act="all">সব বাছাই</button><button data-act="turn">↻ ঘোরান</button><button data-act="up">← আগে</button><button data-act="down">পরে →</button><button data-act="delete">মুছুন</button><label class="pick">＋ PDF জুড়ুন<input id="add" type="file" accept="application/pdf,.pdf" multiple></label><button id="closeEditor">বন্ধ</button></div>
+  <div id="grid"></div>
+  <div class="tools"><button id="split">বাছাই করা পাতা নামান</button><button id="whole">সব নামান</button><button id="apply">রিডারে খুলুন</button><span id="estatus" role="status"></span></div>
+</dialog>
+<div id="printarea"></div>
 <div id="selbar" hidden><button data-color="#ffd84d" title="হলুদ">🟨</button><button data-color="#7ee08a" title="সবুজ">🟩</button><button data-color="#7fc4ff" title="নীল">🟦</button><button>নোট লিখুন</button></div>
 <script type="module" src="app.js"></script>
 </body>

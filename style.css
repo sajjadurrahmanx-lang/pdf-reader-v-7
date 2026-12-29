@@ -27,3 +27,24 @@ body.night .page{filter:invert(.9) hue-rotate(180deg)}
 .pin{position:absolute;z-index:3;min-width:26px;min-height:26px;padding:0;background:var(--gold);color:#152423}
 #selbar{position:fixed;z-index:5;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;padding:8px;border-radius:10px;background:var(--bar);color:#fff;white-space:nowrap}
 .note{display:flex;border-left:4px solid;margin-bottom:6px}aside .note button.small{width:auto}
+.field{position:absolute;z-index:3;margin:0;padding:0 2px;min-height:0;border:1px solid #2f6df699;border-radius:2px;background:#e8f0ff;color:#000;resize:none}
+input.field[type=checkbox],input.field[type=radio]{accent-color:#123c3a}
+#printarea{display:none}
+@media print{
+  html,body{display:block;height:auto;margin:0;background:#fff}
+  body>*{display:none!important}
+  body>#printarea{display:block!important}
+  #printarea img{display:block;width:100%;height:100vh;object-fit:contain;break-after:page}
+  #printarea img:last-child{break-after:auto}
+  @page{margin:0}
+}
+dialog{width:min(900px,96vw);height:90dvh;padding:0;border:0;border-radius:10px;background:var(--panel);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#000a}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px}
+dialog button,.pick{border:1px solid #8886;padding:0 10px}
+.pick{display:inline-flex;align-items:center;min-height:38px;border-radius:6px;cursor:pointer}
+.pick input{position:absolute;opacity:0;width:1px}.pick:focus-within{outline:2px solid var(--gold)}
+#grid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;align-content:start;padding:10px;background:var(--desk)}
+#grid .item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;background:var(--panel)}
+#grid .item.on{outline:4px solid var(--gold);color:var(--ink)}
+.pic{display:flex;align-items:center;justify-content:center;height:150px;width:100%}.pic canvas{max-width:100%;max-height:100%;box-shadow:0 1px 4px #0005}
