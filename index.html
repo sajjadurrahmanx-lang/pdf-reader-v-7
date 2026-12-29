@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/; worker-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#123c3a">
+<title>পাঠক PDF রিডার</title>
+<link rel="icon" href="icons/app.ico">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="side" title="সূচি ও বুকমার্ক">☰</button>
+  <button id="open" class="main">PDF খুলুন</button>
+  <span class="nav"><button id="prev" title="আগের পাতা">‹</button><input id="page" inputmode="numeric" aria-label="পাতা নম্বর" value="0"><span id="total">/ 0</span><button id="next" title="পরের পাতা">›</button></span>
+  <button id="out" title="ছোট করুন">−</button><button id="fit" title="প্রস্থে মানানসই">↔</button><button id="in" title="বড় করুন">+</button>
+  <input id="q" type="search" placeholder="লিখে Enter চাপুন" aria-label="খুঁজুন"><span id="hits" role="status"></span>
+  <button id="mark" title="বুকমার্ক (b)">☆</button><button id="theme" title="রাতের রং (d)">◐</button>
+  <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+</header>
+<div id="ribbon"></div>
+<aside hidden><h2>হাইলাইট ও নোট</h2><div id="notes"></div><h2>বুকমার্ক</h2><div id="marks"></div><h2>সূচিপত্র</h2><div id="toc"></div></aside>
+<main tabindex="0"><p id="empty">এখানে একটি PDF টেনে আনুন, অথবা “PDF খুলুন” চাপুন। ফাইল আপনার যন্ত্রেই থাকে।</p></main>
+<div id="selbar" hidden><button data-color="#ffd84d" title="হলুদ">🟨</button><button data-color="#7ee08a" title="সবুজ">🟩</button><button data-color="#7fc4ff" title="নীল">🟦</button><button>নোট লিখুন</button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
